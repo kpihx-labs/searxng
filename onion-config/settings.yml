@@ -1,0 +1,23 @@
+# Optional isolated worker. Its external Tor validation cannot block surface search.
+use_default_settings:
+  engines:
+    keep_only: [ahmia, torch]
+server:
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false
+search:
+  formats: [html, json]
+valkey:
+  url: "redis://valkey:6379/1"
+outgoing:
+  using_tor_proxy: true
+  proxies:
+    all://: ["socks5h://tor:9050"]
+  request_timeout: 15
+  max_request_timeout: 30
+engines:
+  - name: ahmia
+    disabled: false
+  - name: torch
+    disabled: false

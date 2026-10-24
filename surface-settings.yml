@@ -1,31 +1,23 @@
-use_default_settings: true
-
+# User-owned read-only configuration; no optional Tor validation at core startup.
+use_default_settings:
+  engines:
+    remove: [ahmia, torch]
 general:
   debug: false
-  instance_name: "Mon SearXNG Privé"
-  donation_url: false
-  contact_url: false
-
+  instance_name: "Private web metasearch"
 server:
-  secret_key: "changeme-generate-with-openssl-rand-hex-32"
-  limiter: false
-  image_proxy: true
   bind_address: "0.0.0.0"
   port: 8080
-
+  limiter: false
+  image_proxy: true
 search:
   safe_search: 0
-  autocomplete: "duckduckgo"
-  formats:
-    - html
-    - json
-
-redis:
-  url: "valkey://valkey:6379/0"
-
-ui:
-  static_use_hash: true
-
+  formats: [html, json]
+valkey:
+  url: "redis://valkey:6379/0"
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 20.0
 engines:
   - name: google
     disabled: false

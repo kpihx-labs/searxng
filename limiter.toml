@@ -1,0 +1,2 @@
+# Local-only instance: server.limiter is disabled in settings.yml.
+# Load the application's built-in bot-detection defaults without a missing-file warning.

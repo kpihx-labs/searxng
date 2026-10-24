@@ -1,0 +1,5 @@
+# Runtime layout only; upstream application source and license are unchanged.
+FROM docker.io/searxng/searxng:latest
+USER root
+RUN mkdir -p "$__SEARXNG_CONFIG_PATH" "$__SEARXNG_DATA_PATH" && chown -R searxng:searxng "$__SEARXNG_CONFIG_PATH" "$__SEARXNG_DATA_PATH"
+USER searxng

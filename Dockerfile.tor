@@ -1,0 +1,5 @@
+# Install at image build time: starting a VPN sidecar must not require apk/network.
+FROM alpine:latest
+RUN apk add --no-cache tor && mkdir -p /var/lib/tor && chown tor:tor /var/lib/tor
+USER tor
+CMD ["tor", "--SocksPort", "0.0.0.0:9050", "--DataDirectory", "/var/lib/tor"]
